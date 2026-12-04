@@ -1,0 +1,30 @@
+"use strict";
+const QUESTION_BANK=[
+ {"s": "Som", "d": 1, "t": "Qual unidade mede a frequência?", "o": ["Decibel", "Hertz", "Watt"], "a": 1, "e": "Hertz = ciclos por segundo."},
+ {"s": "Som", "d": 1, "t": "Aumentar a amplitude altera principalmente…", "o": ["A altura", "A intensidade", "O timbre"], "a": 1, "e": "Amplitude maior = mais energia = som mais forte."},
+ {"s": "Digitalização", "d": 2, "t": "Com fs = 8000 Hz, qual a maior frequência representável?", "o": ["8000 Hz", "4000 Hz", "16000 Hz"], "a": 1, "e": "Nyquist: fs/2."},
+ {"s": "Digitalização", "d": 2, "t": "Quantos níveis tem uma quantização de 8 bits?", "o": ["8", "128", "256"], "a": 2, "e": "2⁸ = 256."},
+ {"s": "MIDI", "d": 1, "t": "Um arquivo MIDI contém…", "o": ["Amostras de áudio", "Eventos musicais", "Vídeo"], "a": 1, "e": "MIDI guarda notas e controles, não som."},
+ {"s": "Som", "d": 1, "t": "O som se propaga no vácuo?", "o": ["Sim", "Apenas os agudos", "Não"], "a": 2, "e": "Som é onda mecânica: precisa de um meio material."},
+ {"s": "Som", "d": 2, "t": "Se a frequência de uma nota dobra, ela sobe…", "o": ["Uma quinta", "Uma oitava", "Um tom"], "a": 1, "e": "Razão 2:1 é uma oitava."},
+ {"s": "Som", "d": 2, "t": "A faixa média de audição humana é…", "o": ["20 Hz a 20 kHz", "2 Hz a 2 kHz", "200 Hz a 200 kHz"], "a": 0, "e": "De cerca de 20 Hz a 20 kHz (diminui com a idade)."},
+ {"s": "Som", "d": 3, "t": "Qual o comprimento de onda de 686 Hz no ar (v = 343 m/s)?", "o": ["0,5 m", "2 m", "0,05 m"], "a": 0, "e": "λ = v/f = 343/686 = 0,5 m."},
+ {"s": "Digitalização", "d": 2, "t": "Por que o CD usa 44,1 kHz?", "o": ["Por estética", "Para cobrir até ~20 kHz (Nyquist)", "Para reduzir o arquivo"], "a": 1, "e": "fs/2 = 22,05 kHz, acima do limite da audição."},
+ {"s": "Digitalização", "d": 2, "t": "Aliasing ocorre quando…", "o": ["fs < 2·fmax do sinal", "O volume está alto", "Há poucos bits"], "a": 0, "e": "Frequências acima de fs/2 se disfarçam de frequências mais baixas."},
+ {"s": "Digitalização", "d": 3, "t": "Taxa mínima para representar um sinal de 5 kHz?", "o": ["Acima de 10 kHz", "5 kHz", "2,5 kHz"], "a": 0, "e": "É preciso fs > 2·5 kHz."},
+ {"s": "Laboratório", "d": 1, "t": "Aumentar os graves no equalizador realça…", "o": ["Frequências baixas", "Frequências altas", "Só o volume"], "a": 0, "e": "A banda de graves atua em frequências baixas."},
+ {"s": "Laboratório", "d": 2, "t": "O ruído branco tem…", "o": ["Uma única frequência", "Energia semelhante em todas as frequências", "Só graves"], "a": 1, "e": "Espectro aproximadamente plano."},
+ {"s": "Laboratório", "d": 3, "t": "A onda quadrada ideal contém…", "o": ["Só a fundamental", "Harmônicos ímpares", "Apenas harmônicos pares"], "a": 1, "e": "Fundamental + 3ª, 5ª, 7ª… com amplitude 1/n."},
+ {"s": "MIDI", "d": 1, "t": "BPM mede…", "o": ["Batidas por minuto", "Bits por minuto", "Bytes por música"], "a": 0, "e": "É o andamento da música."},
+ {"s": "MIDI", "d": 2, "t": "A nota MIDI 69 corresponde a…", "o": ["C4 (262 Hz)", "A4 (440 Hz)", "A3 (220 Hz)"], "a": 1, "e": "f = 440·2^((n−69)/12)."},
+ {"s": "MIDI", "d": 2, "t": "Uma vantagem do MIDI sobre o áudio gravado é…", "o": ["Arquivos pequenos e editáveis", "Registrar vozes reais", "Ter mais qualidade que o CD"], "a": 0, "e": "Guarda eventos, então dá para trocar instrumento e andamento."},
+ {"s": "Audiovisual", "d": 1, "t": "A ambiência serve para…", "o": ["Substituir os diálogos", "Situar o lugar da cena", "Aumentar a taxa de amostragem"], "a": 1, "e": "Ela cria a sensação de espaço."},
+ {"s": "Audiovisual", "d": 1, "t": "Sonoplastia é…", "o": ["Criar e aplicar sons de cena", "Afinar instrumentos", "Compactar áudio"], "a": 0, "e": "Trata dos efeitos e sons que compõem a narrativa."},
+ {"s": "Audiovisual", "d": 2, "t": "Foley é…", "o": ["Um formato de áudio", "Sons recriados em estúdio em sincronia com a imagem", "Um tipo de microfone"], "a": 1, "e": "Ex.: passos e roupas gravados depois, em estúdio."},
+ {"s": "Audiovisual", "d": 2, "t": "Áudio atrasado em relação à imagem causa…", "o": ["Perda de graves", "Aliasing", "Falta de sincronia (lip-sync)"], "a": 2, "e": "A boca se move antes (ou depois) da voz."},
+ {"s": "Laboratório", "d": 2, "t": "O eco do laboratório é feito com…", "o": ["Um atraso realimentado", "Um filtro passa-baixa", "Uma onda quadrada"], "a": 0, "e": "Um delay com feedback repete o som cada vez mais fraco."},
+ {"s": "Laboratório", "d": 2, "t": "Cortar os agudos no equalizador deixa o som…", "o": ["Mais brilhante", "Mais abafado", "Mais agudo"], "a": 1, "e": "Menos energia em altas frequências dá um som abafado."},
+ {"s": "MIDI", "d": 3, "t": "Em um arquivo MIDI, o andamento é guardado como…", "o": ["Microssegundos por tempo", "Hertz", "Decibéis"], "a": 0, "e": "O evento de tempo informa quantos µs dura uma semínima."},
+ {"s": "Audiovisual", "d": 1, "t": "Qual camada sonora conduz a emoção da cena?", "o": ["A trilha", "O formato do arquivo", "A taxa de amostragem"], "a": 0, "e": "A trilha sonora guia o sentimento do espectador."}
+];
+if(typeof module!=="undefined")module.exports=QUESTION_BANK;

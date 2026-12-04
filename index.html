@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SONORA — O Universo dos Sons</title>
+<link rel="stylesheet" href="css/styles.css"></head><body>
+<nav aria-label="Principal"><b>SONORA</b><a href="#m1">01 Som</a><a href="#m2">02 Captura</a><a href="#m3">03 Laboratório</a><a href="#m4">04 MIDI</a><a href="#m5">05 Audiovisual</a><a href="#m6">06 Investigação</a><a href="#m7">07 Mídias</a></nav>
+
+<header class="hero"><div>
+<div class="tag">O Universo dos Sons</div><h1>Escute a<br>física.</h1>
+<p>Um laboratório virtual de áudio digital: visualize ondas, capture sua voz, modele frequências, componha e teste o que aprendeu.</p>
+<a href="#m1"><button>Explorar o universo</button></a><a href="#m6"><button class="ghost">Investigação sonora</button></a>
+<div class="stats" aria-live="polite"><div><b id="pModules">0/6</b>módulos concluídos</div><div><b id="pScore">0</b>pontos</div><div><b id="pRate">—</b>acertos</div></div>
+</div><div class="disc" aria-hidden="true"></div></header>
+
+<section id="m1"><div class="tag">Módulo 01</div><h2>Introdução ao Som</h2>
+<p>Som é vibração que se propaga como onda de pressão. A <b>frequência</b> (Hz) define a altura; a <b>amplitude</b> define a intensidade; o <b>comprimento de onda</b> é λ = v / f (v ≈ 343 m/s no ar).</p>
+<div class="lab"><div><canvas id="c1" aria-label="Onda senoidal"></canvas></div><div class="panel">
+<label>Frequência: <b id="f1v">440</b> Hz<input id="f1" type="range" min="50" max="2000" value="440"></label>
+<label>Amplitude: <b id="a1v">50</b>%<input id="a1" type="range" min="0" max="100" value="50"></label>
+<button id="p1">Ouvir</button><p class="msg" id="e1" aria-live="polite"></p></div></div></section>
+
+<section id="m2"><div class="tag">Módulo 02</div><h2>Captura e Digitalização</h2>
+<p>O microfone converte pressão em tensão; o conversor A/D mede essa tensão <b>fs</b> vezes por segundo (amostragem) e arredonda cada medida a 2<sup>n</sup> níveis (quantização). Pela regra de Nyquist, só se representa fielmente até fs/2.</p>
+<div class="lab"><div><canvas id="c2" aria-label="Sinal do microfone"></canvas><label>Nível: <meter id="lvl" min="0" max="1" value="0" style="width:100%"></meter></label></div><div class="panel">
+<button id="mic">Ativar microfone</button><p class="msg" id="e2" aria-live="polite"></p>
+<label>Taxa de amostragem simulada: <b id="fsv">8000</b> Hz<input id="fs" type="range" min="200" max="16000" step="100" value="8000"></label>
+<label>Profundidade: <b id="bdv">8</b> bits<input id="bd" type="range" min="1" max="12" value="8"></label>
+<canvas id="c2b" aria-label="Simulação de amostragem de 440 Hz"></canvas><p class="msg" id="nyq"></p></div></div></section>
+
+<section id="m3"><div class="tag">Módulo 03</div><h2>Laboratório de Áudio</h2>
+<div class="lab"><div><canvas id="c3w"></canvas><canvas id="c3f" style="margin-top:10px"></canvas></div><div class="panel">
+<label>Fonte<select id="src"><option value="sawtooth">Serra (rica em harmônicos)</option><option value="square">Quadrada</option><option value="triangle">Triangular</option><option value="noise">Ruído branco</option></select></label>
+<label>Frequência: <b id="f3v">220</b> Hz<input id="f3" type="range" min="50" max="1000" value="220"></label>
+<label>Volume<input id="vol" type="range" min="0" max="100" value="30"></label>
+<label>Graves (250 Hz): <b id="gl">0</b> dB<input data-eq="0" type="range" min="-18" max="18" value="0"></label>
+<label>Médios (1 kHz): <b id="gm">0</b> dB<input data-eq="1" type="range" min="-18" max="18" value="0"></label>
+<label>Agudos (4 kHz): <b id="gh">0</b> dB<input data-eq="2" type="range" min="-18" max="18" value="0"></label>
+<label>Eco: <input id="echo" type="checkbox"> ativar</label>
+<button id="p3">Reproduzir</button></div></div></section>
+
+<section id="m4"><div class="tag">Módulo 04</div><h2>Música Digital e MIDI</h2>
+<p>MIDI não guarda som: guarda <i>eventos</i> (nota, momento, velocidade). Um instrumento virtual os transforma em áudio por síntese. Aqui, cada nota usa um oscilador real. Teclas do computador: A–K (brancas), W E T Y U (pretas).</p>
+<div class="keys" id="keys" role="group" aria-label="Teclado"></div>
+<label>Andamento: <b id="bpmv">120</b> BPM<input id="bpm" type="range" min="60" max="200" value="120"></label>
+<button id="rec">Gravar</button><button id="play" class="ghost">Reproduzir</button><button id="clr" class="ghost">Limpar</button><button id="dl" class="ghost">Baixar .mid</button>
+<p class="msg" id="e4" aria-live="polite">Sequência vazia.</p></section>
+
+<section id="m5"><div class="tag">Módulo 05</div><h2>Áudio no Audiovisual</h2>
+<p>Uma cena é feita de camadas: <b>ambiência</b> (o lugar), <b>trilha</b> (a emoção), <b>efeitos</b> (as ações) e <b>diálogo</b> (a informação). Mude as camadas da mesma cena — a floresta à noite — e perceba como a leitura dela muda. Todo o áudio é sintetizado aqui, sem arquivos externos.</p>
+<div class="lab"><div class="panel"><h3 style="font-size:18px">Camadas</h3>
+<label><input type="checkbox" id="lAmb"> Ambiência (vento)</label>
+<label><input type="checkbox" id="lMus"> Trilha</label>
+<label>Clima da trilha <select id="mood"><option value="tenso">Tensa</option><option value="calmo">Calma</option></select></label>
+<p class="msg" id="e5" aria-live="polite">Cena muda: sem som, nada indica onde estamos nem o que sentir.</p></div>
+<div class="panel"><h3 style="font-size:18px">Efeitos e diálogo</h3>
+<button data-sfx="passos">Passos</button><button data-sfx="impacto">Impacto</button><button data-sfx="porta">Porta rangendo</button><button id="dlg" class="ghost">Diálogo</button>
+<p class="msg" id="e5b" aria-live="polite"></p></div></div></section>
+
+<section id="m6"><div class="tag">Módulo 06</div><h2>Investigação Sonora</h2>
+<div class="lab"><div><div class="panel"><div class="tag">Escolha o tipo de quiz (as perguntas vêm em ordem sorteada)</div><div id="qchips"></div></div><div class="panel" id="quiz" style="margin-top:12px"></div></div><div class="panel"><h3 style="font-size:18px">Desafio auditivo</h3><label>Tipo de desafio <select id="chT"></select></label><p id="ch">Escolha o tipo e clique em “Novo desafio”.</p><div id="chOpts"></div>
+<button id="chA">Tom A</button><button id="chB">Tom B</button><button class="ghost" id="chP">Novo desafio</button><p class="msg" id="chm" aria-live="polite"></p></div></div></section>
+
+<section id="m7"><div class="tag">Módulo 07</div><h2>Laboratório de Mídias</h2>
+<p>O áudio digital aparece aqui em seis mídias diferentes. Navegue pelas abas na ordem que quiser: cada uma mostra o material, como foi produzido e o antes e depois.</p>
+<div id="mtabs" role="tablist" aria-label="Tipos de mídia"></div><div class="panel" id="mpanel" style="margin-top:14px"></div></section>
+
+<footer>SONORA · Sistemas Multimídia · Web Audio API, Canvas, MediaDevices — tudo no navegador.</footer>
+
+<script src="js/00-logic.js"></script>
+<script src="js/00-questions.js"></script>
+<script src="js/01-state.js"></script>
+<script src="js/02-audio-service.js"></script>
+<script src="js/03-canvas.js"></script>
+<script src="js/04-m1-som.js"></script>
+<script src="js/05-m2-captura.js"></script>
+<script src="js/06-m3-laboratorio.js"></script>
+<script src="js/07-m4-midi.js"></script>
+<script src="js/08-m6-quiz.js"></script>
+<script src="js/09-m5-audiovisual.js"></script>
+<script src="js/10-m6-desafios.js"></script>
+<script src="js/11-m7-midias.js"></script>
+<script src="js/12-disco.js"></script></body></html>
