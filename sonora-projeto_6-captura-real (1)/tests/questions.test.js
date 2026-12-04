@@ -1,0 +1,13 @@
+const test=require("node:test"),assert=require("node:assert/strict"),B=require("../js/00-questions.js");
+const SUBJECTS=["Som","Digitalização","Laboratório","MIDI","Audiovisual"];
+test("toda pergunta tem campos válidos",()=>{B.forEach((q,i)=>{const id=`#${i+1} "${q.t}"`;
+ assert.ok(q.t&&q.t.trim(),id+": enunciado vazio");assert.ok(SUBJECTS.includes(q.s),id+": assunto inválido");
+ assert.ok([1,2,3].includes(q.d),id+": dificuldade inválida");assert.ok(Array.isArray(q.o)&&q.o.length>=2,id+": poucas alternativas");
+ assert.equal(new Set(q.o).size,q.o.length,id+": alternativas repetidas");assert.ok(Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length,id+": resposta fora do intervalo");
+ assert.ok(q.e&&q.e.trim(),id+": falta explicação")})});
+test("não há enunciados duplicados",()=>{assert.equal(new Set(B.map(q=>q.t)).size,B.length)});
+test("cobertura: todos os assuntos e as 3 dificuldades",()=>{SUBJECTS.forEach(s=>assert.ok(B.some(q=>q.s===s),"sem perguntas de "+s));[1,2,3].forEach(d=>assert.ok(B.some(q=>q.d===d),"sem nível "+d))});
+test("a alternativa correta não fica sempre na mesma posição",()=>{assert.ok(new Set(B.map(q=>q.a)).size>=3)});
+test("requisito: base com 15+ perguntas",()=>{assert.ok(B.length>=15)});
+test("cada assunto tem 5+ perguntas (quiz mínimo de 5)",()=>{SUBJECTS.forEach(s=>assert.ok(B.filter(q=>q.s===s).length>=5,s))});
+test("o banco tem 26 perguntas",()=>{assert.equal(B.length,26)});
